@@ -27,6 +27,7 @@ export interface Property {
   con_escritura: string | null;
   posesion_fisica: string | null;
   vendida?: boolean | null;
+  mapa_url?: string | null;
   created_at: string;
   updated_at: string;
 }

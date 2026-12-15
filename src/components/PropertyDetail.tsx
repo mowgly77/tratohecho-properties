@@ -89,6 +89,15 @@ const PropertyDetail = ({ property }: PropertyDetailProps) => {
               <MapPin className="h-5 w-5" />
               <span className="text-lg">{property.ubicacion}</span>
             </div>
+            {/* Sin fotos: link a Google Maps para ubicar la propiedad */}
+            {(property.imagenes?.length ?? 0) === 0 && property.mapa_url && (
+              <Button variant="secondary" className="mt-3 gap-2" asChild>
+                <a href={property.mapa_url} target="_blank" rel="noopener noreferrer">
+                  <MapPin className="h-4 w-4" />
+                  Ver ubicación en Google Maps
+                </a>
+              </Button>
+            )}
           </div>
 
           <div>

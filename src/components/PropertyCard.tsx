@@ -20,6 +20,8 @@ const PropertyCard = ({ property, index = 99 }: PropertyCardProps) => {
       : `$${price.toLocaleString()}`;
   };
 
+  const tieneFotos = (property.imagenes?.length ?? 0) > 0;
+
   const imageUrl = property.imagenes && property.imagenes.length > 0 
     ? property.imagenes[0] 
     : "/images/placeholder.jpg";
@@ -81,7 +83,16 @@ const PropertyCard = ({ property, index = 99 }: PropertyCardProps) => {
         <p className="text-xs text-muted-foreground italic">Precio a tratar · Se aceptan ofertas</p>
       </CardContent>
 
-      <CardFooter className="p-5 pt-0">
+      <CardFooter className="p-5 pt-0 flex flex-col gap-2">
+        {/* Sin fotos: link a Google Maps para ubicar la propiedad */}
+        {!tieneFotos && property.mapa_url && (
+          <a href={property.mapa_url} target="_blank" rel="noopener noreferrer" className="w-full">
+            <Button className="w-full gap-2" variant="secondary">
+              <MapPin className="h-4 w-4" />
+              Ver ubicación en Google Maps
+            </Button>
+          </a>
+        )}
         <Link to={`/propiedad/${property.slug}`} className="w-full">
           <Button className="w-full" variant="outline" onClick={() => analytics.propertyClick(property.titulo, property.clave_control ?? "")}>
             Ver detalles
