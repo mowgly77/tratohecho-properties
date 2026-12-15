@@ -30,16 +30,17 @@ async function fetchPropertyEntries(): Promise<SitemapEntry[]> {
 
   try {
     const res = await fetch(
-      `${url}/rest/v1/properties?select=slug,updated_at&activa=eq.true`,
+      `${url}/rest/v1/properties?select=slug,updated_at,imagenes&activa=eq.true`,
       { headers: { apikey: key, Authorization: `Bearer ${key}` } }
     );
     if (!res.ok) {
       console.warn(`Could not fetch properties (${res.status}); skipping.`);
       return [];
     }
-    const rows = (await res.json()) as { slug: string; updated_at: string }[];
+    const rows = (await res.json()) as { slug: string; updated_at: string; imagenes: string[] | null }[];
     return rows
-      .filter((r) => r.slug)
+      // Solo propiedades con fotos van al sitemap (las demás son del listado privado)
+      .filter((r) => r.slug && (r.imagenes?.length ?? 0) > 0)
       .map((r) => ({
         path: `/propiedad/${r.slug}`,
         lastmod: r.updated_at ? new Date(r.updated_at).toISOString().split("T")[0] : undefined,

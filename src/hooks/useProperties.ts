@@ -1,6 +1,6 @@
 import { useQuery } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
-import { MOSTRAR_TODAS } from "@/lib/config";
+import { mostrarTodas } from "@/lib/config";
 
 export interface Property {
   id: string;
@@ -31,15 +31,15 @@ export interface Property {
   updated_at: string;
 }
 
-/** Aplica el flag MOSTRAR_TODAS: si está apagado, oculta las propiedades sin fotos. */
+/** Sin ?todas=1 se ocultan las propiedades sin fotos. */
 const aplicarFlagFotos = (props: Property[]) =>
-  MOSTRAR_TODAS
+  mostrarTodas()
     ? props
     : props.filter((p) => Array.isArray(p.imagenes) && p.imagenes.length > 0);
 
 export const useProperties = () => {
   return useQuery({
-    queryKey: ["properties"],
+    queryKey: ["properties", mostrarTodas()],
     queryFn: async () => {
       const { data, error } = await supabase
         .from("properties")
@@ -56,7 +56,7 @@ export const useProperties = () => {
 
 export const useFeaturedProperties = () => {
   return useQuery({
-    queryKey: ["properties", "featured"],
+    queryKey: ["properties", "featured", mostrarTodas()],
     queryFn: async () => {
       const { data, error } = await supabase
         .from("properties")
@@ -104,7 +104,7 @@ export interface PropertyFilters {
 
 export const useFilteredProperties = (filters: PropertyFilters) => {
   return useQuery({
-    queryKey: ["properties", "filtered", filters],
+    queryKey: ["properties", "filtered", filters, mostrarTodas()],
     queryFn: async () => {
       let query = supabase
         .from("properties")
