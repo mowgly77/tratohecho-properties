@@ -22,10 +22,10 @@ SET activa = true,
     updated_at = now()
 WHERE activa = false
   AND vendida = false
-  AND jsonb_array_length(COALESCE(imagenes, '[]'::jsonb)) = 0;
+  AND COALESCE(cardinality(imagenes), 0) = 0;
 
 -- 4) Verificación
 SELECT clave_control, titulo, activa, vendida,
-       jsonb_array_length(COALESCE(imagenes, '[]'::jsonb)) AS fotos
+       COALESCE(cardinality(imagenes), 0) AS fotos
 FROM public.properties
 ORDER BY vendida DESC, activa DESC, fotos DESC, clave_control;
